@@ -1,0 +1,18 @@
+[project]
+name = "applied-ai-mentor"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["work/hw001-python-diagnostic/src"]
+testpaths = ["work/hw001-python-diagnostic/tests"]
+[tool.pyright]
+extraPaths = ["work/hw001-python-diagnostic/src"]

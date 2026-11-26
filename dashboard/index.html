@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Applied AI — учебный прогресс</title>
+    <style>
+      :root {
+        --bg: #f5f6f8;
+        --surface: #ffffff;
+        --surface-muted: #f0f2f5;
+        --text: #17191c;
+        --muted: #656b75;
+        --border: #dfe2e7;
+        --accent: #2867d8;
+        --accent-soft: #e8f0fe;
+        --success: #247a4d;
+        --success-soft: #e6f4ec;
+        --warning: #9a6100;
+        --warning-soft: #fff3d6;
+        --danger: #b63838;
+        --danger-soft: #fdeaea;
+        --radius: 12px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15171a;
+          --surface: #1d2024;
+          --surface-muted: #25292e;
+          --text: #f1f3f5;
+          --muted: #a7adb7;
+          --border: #343940;
+          --accent: #78a8ff;
+          --accent-soft: #253958;
+          --success: #6bcf98;
+          --success-soft: #203d31;
+          --warning: #f1bd62;
+          --warning-soft: #493919;
+          --danger: #ff8b8b;
+          --danger-soft: #4a2828;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.5;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .page {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0 64px;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 6px;
+        font-size: clamp(26px, 4vw, 38px);
+        line-height: 1.15;
+      }
+
+      h2 {
+        margin-bottom: 14px;
+        font-size: 20px;
+      }
+
+      h3 {
+        margin-bottom: 6px;
+        font-size: 16px;
+      }
+
+      .subtitle,
+      .muted {
+        color: var(--muted);
+      }
+
+      .updated {
+        flex: 0 0 auto;
+        font-size: 13px;
+        color: var(--muted);
+        text-align: right;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .stat,
+      .card,
+      .topic,
+      .assignment {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+
+      .stat {
+        padding: 16px;
+      }
+
+      .stat-value {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 26px;
+        font-weight: 720;
+        letter-spacing: -0.02em;
+      }
+
+      .stat-label {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .next-action {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 18px;
+        margin-bottom: 24px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent);
+        border-radius: var(--radius);
+      }
+
+      .date-block {
+        min-width: 62px;
+        text-align: center;
+      }
+
+      .date-day {
+        display: block;
+        font-size: 24px;
+        font-weight: 750;
+        line-height: 1;
+      }
+
+      .date-month {
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+
+      .next-action p {
+        margin: 0;
+      }
+
+      .next-time {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .layout-two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .schedule-row,
+      .event-row,
+      .phase-row {
+        display: grid;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .schedule-row:first-of-type,
+      .event-row:first-of-type,
+      .phase-row:first-of-type {
+        border-top: 0;
+      }
+
+      .schedule-row {
+        grid-template-columns: 94px 58px 1fr;
+      }
+
+      .event-row {
+        grid-template-columns: 76px 1fr;
+      }
+
+      .event-row.missed {
+        margin: 0 -8px;
+        padding-right: 8px;
+        padding-left: 8px;
+        background: var(--danger-soft);
+        border-radius: 8px;
+      }
+
+      .event-row.missed .event-title {
+        color: var(--danger);
+      }
+
+      .event-date {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .event-title,
+      .schedule-type {
+        font-weight: 650;
+      }
+
+      .event-description,
+      .schedule-description {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .section {
+        margin-top: 30px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 12px;
+      }
+
+      .section-header h2 {
+        margin-bottom: 0;
+      }
+
+      .phase-list {
+        display: grid;
+        gap: 0;
+      }
+
+      .phase-row {
+        grid-template-columns: minmax(180px, 1fr) minmax(180px, 2fr) 54px;
+      }
+
+      .phase-period {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .progress-track {
+        height: 8px;
+        overflow: hidden;
+        background: var(--surface-muted);
+        border-radius: 999px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--accent);
+        border-radius: inherit;
+      }
+
+      .progress-value {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .filter {
+        padding: 5px 10px;
+        color: var(--muted);
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .filter.active {
+        color: var(--text);
+        background: var(--surface-muted);
+        border-color: var(--accent);
+      }
+
+      .topics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .topic {
+        padding: 16px;
+      }
+
+      .topic-top,
+      .assignment-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .week {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 650;
+        white-space: nowrap;
+      }
+
+      .badge.planned,
+      .badge.assigned {
+        color: var(--muted);
+        background: var(--surface-muted);
+      }
+
+      .badge.in_progress,
+      .badge.submitted {
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .badge.completed,
+      .badge.passed {
+        color: var(--success);
+        background: var(--success-soft);
+      }
+
+      .badge.overdue,
+      .badge.missed,
+      .badge.blocked {
+        color: var(--danger);
+        background: var(--danger-soft);
+      }
+
+      .badge.revise {
+        color: var(--warning);
+        background: var(--warning-soft);
+      }
+
+      .topic ul,
+      .assignment ul {
+        margin: 12px 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .deliverable {
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+      }
+
+      .assignment {
+        padding: 18px;
+      }
+
+      .assignment-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 14px 0;
+      }
+
+      .assignment-meta {
+        padding: 10px;
+        background: var(--surface-muted);
+        border-radius: 8px;
+      }
+
+      .assignment-meta strong {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 12px;
+      }
+
+      .assignment-meta span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .milestones {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .milestone {
+        position: relative;
+        min-height: 88px;
+        padding: 13px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        font-size: 13px;
+      }
+
+      .milestone::before {
+        display: block;
+        width: 9px;
+        height: 9px;
+        margin-bottom: 10px;
+        background: var(--border);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .milestone.in_progress::before {
+        background: var(--accent);
+      }
+
+      .milestone.completed::before {
+        background: var(--success);
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 36px;
+        padding-top: 16px;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+      }
+
+      .document-dialog {
+        width: min(900px, calc(100% - 32px));
+        max-height: calc(100% - 32px);
+        padding: 0;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+
+      .document-dialog::backdrop {
+        background: rgb(0 0 0 / 55%);
+      }
+
+      .document-header {
+        position: sticky;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .document-header h2 {
+        margin: 0;
+      }
+
+      .document-close {
+        padding: 6px 12px;
+        color: var(--text);
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .document-content {
+        margin: 0;
+        padding: 20px;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      @media (max-width: 820px) {
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .layout-two,
+        .topics {
+          grid-template-columns: 1fr;
+        }
+
+        .milestones {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page {
+          width: min(100% - 20px, 1180px);
+          padding-top: 18px;
+        }
+
+        .header,
+        .section-header,
+        .footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .updated {
+          text-align: left;
+        }
+
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .next-action {
+          grid-template-columns: auto 1fr;
+        }
+
+        .next-time {
+          grid-column: 2;
+        }
+
+        .schedule-row {
+          grid-template-columns: 1fr auto;
+        }
+
+        .schedule-row > :last-child {
+          grid-column: 1 / -1;
+        }
+
+        .phase-row {
+          grid-template-columns: 1fr 48px;
+        }
+
+        .phase-row .progress-track {
+          grid-column: 1 / -1;
+          grid-row: 2;
+        }
+
+        .assignment-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div>
+          <h1>Applied AI — учебный прогресс</h1>
+          <p class="subtitle" id="track"></p>
+        </div>
+        <div class="updated" id="updated"></div>
+      </header>
+
+      <section class="stats" aria-label="Сводка прогресса">
+        <div class="stat">
+          <span class="stat-value" id="overall-progress">0%</span>
+          <span class="stat-label">подготовка завершена</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="days-left">—</span>
+          <span class="stat-label">дней до курса</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="topics-done">0/16</span>
+          <span class="stat-label">тем завершено</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="homework-status">1</span>
+          <span class="stat-label">активное задание</span>
+        </div>
+      </section>
+
+      <section class="next-action" id="next-action" aria-label="Следующее действие"></section>
+
+      <section class="layout-two">
+        <article class="card">
+          <h2>Недельное расписание</h2>
+          <div id="schedule"></div>
+        </article>
+        <article class="card">
+          <h2>Ближайшие события</h2>
+          <div id="upcoming"></div>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Этапы пути</h2>
+          <span class="muted" id="current-phase"></span>
+        </div>
+        <div class="card phase-list" id="phases"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Темы подготовки</h2>
+          <div class="filters" id="topic-filters" aria-label="Фильтр тем">
+            <button class="filter active" data-status="all">Все</button>
+            <button class="filter" data-status="in_progress">В процессе</button>
+            <button class="filter" data-status="planned">Запланировано</button>
+            <button class="filter" data-status="completed">Завершено</button>
+          </div>
+        </div>
+        <div class="topics" id="topics"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Домашние задания</h2>
+          <a href="../ASSIGNMENTS.md" data-document="Домашние задания">Полное описание</a>
+        </div>
+        <div id="assignments"></div>
+      </section>
+
+      <section class="section">
+        <h2>Контрольные точки</h2>
+        <div class="milestones" id="milestones"></div>
+      </section>
+
+      <section class="section layout-two">
+        <article class="card">
+          <h2>Курс RAG Agents</h2>
+          <p id="course-name"></p>
+          <p class="muted" id="course-dates"></p>
+          <p class="muted" id="course-schedule"></p>
+          <p class="muted" id="course-note"></p>
+        </article>
+        <article class="card">
+          <h2>Документы</h2>
+          <p><a href="../CURRICULUM.md" data-document="Программа по неделям">Программа по неделям</a></p>
+          <p><a href="../LEARNING_PLAN.md" data-document="Общий план обучения">Общий план обучения</a></p>
+          <p><a href="../PROGRESS.md" data-document="Журнал прогресса">Журнал прогресса</a></p>
+          <p><a href="../CONTEXT.md" data-document="Контекст и решения">Контекст и решения</a></p>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>Источник данных: dashboard/data.js</span>
+        <span>Статусы обновляет AI-ментор после проверки работ.</span>
+      </footer>
+    </main>
+
+    <dialog class="document-dialog" id="document-dialog">
+      <div class="document-header">
+        <h2 id="document-title">Документ</h2>
+        <button class="document-close" id="document-close" type="button">Закрыть</button>
+      </div>
+      <pre class="document-content" id="document-content"></pre>
+    </dialog>
+
+    <script src="./data.js"></script>
+    <script>
+      (() => {
+        const data = window.LEARNING_DASHBOARD_DATA;
+        if (!data) {
+          document.body.innerHTML =
+            "<main class='page'><h1>Не удалось загрузить данные</h1><p>Проверьте dashboard/data.js.</p></main>";
+          return;
+        }
+
+        const statusLabels = {
+          planned: "Запланировано",
+          in_progress: "В процессе",
+          completed: "Завершено",
+          blocked: "Заблокировано",
+          assigned: "Назначено",
+          submitted: "На проверке",
+          revise: "Доработать",
+          passed: "Принято",
+          missed: "Пропущено",
+          overdue: "Просрочено",
+        };
+
+        const now = new Date();
+        const dateFormatter = new Intl.DateTimeFormat("ru-RU", {
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        const fullDateFormatter = new Intl.DateTimeFormat("ru-RU", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+
+        const escapeHtml = (value) =>
+          String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+
+        const assignmentStatus = (assignment) => {
+          if (
+            assignment.status === "assigned" &&
+            new Date(assignment.dueAt).getTime() < now.getTime()
+          ) {
+            return "overdue";
+          }
+          return assignment.status;
+        };
+
+        const badge = (status) =>
+          `<span class="badge ${escapeHtml(status)}">${escapeHtml(statusLabels[status] || status)}</span>`;
+
+        const completedTopics = data.topics.filter(
+          (topic) => topic.status === "completed",
+        ).length;
+        const totalTopicProgress = Math.round(
+          data.topics.reduce((sum, topic) => sum + topic.progress, 0) /
+            data.topics.length,
+        );
+        const daysLeft = Math.max(
+          0,
+          Math.ceil(
+            (new Date(data.readinessDeadline).getTime() - now.getTime()) /
+              86400000,
+          ),
+        );
+        const activeAssignments = data.assignments.filter(
+          (assignment) =>
+            !["passed", "missed"].includes(assignmentStatus(assignment)),
+        );
+
+        document.querySelector("#track").textContent =
+          `${data.track} · ${data.currentPhase}`;
+        document.querySelector("#updated").textContent =
+          `Обновлено: ${dateFormatter.format(new Date(data.updatedAt))}`;
+        document.querySelector("#overall-progress").textContent =
+          `${totalTopicProgress}%`;
+        document.querySelector("#days-left").textContent = String(daysLeft);
+        document.querySelector("#topics-done").textContent =
+          `${completedTopics}/${data.topics.length}`;
+        document.querySelector("#homework-status").textContent = String(
+          activeAssignments.length,
+        );
+        document.querySelector("#current-phase").textContent =
+          data.currentPhase;
+
+        const futureEvents = data.upcoming
+          .filter((event) => new Date(event.at).getTime() >= now.getTime())
+          .sort((a, b) => new Date(a.at) - new Date(b.at));
+        const nextEvent = futureEvents[0] || data.upcoming.at(-1);
+        const nextDate = new Date(nextEvent.at);
+        document.querySelector("#next-action").innerHTML = `
+          <div class="date-block">
+            <span class="date-day">${nextDate.getDate()}</span>
+            <span class="date-month">${nextDate.toLocaleDateString("ru-RU", { month: "short" })}</span>
+          </div>
+          <div>
+            <h3>${escapeHtml(nextEvent.title)}</h3>
+            <p>${escapeHtml(nextEvent.description)}</p>
+          </div>
+          <div class="next-time">${nextDate.toLocaleTimeString("ru-RU", {
+            hour: "2-digit",
+            minute: "2-digit",
+          })}</div>
+        `;
+
+        document.querySelector("#schedule").innerHTML =
+          data.preparationSchedule
+            .map(
+              (item) => `
+                <div class="schedule-row">
+                  <strong>${escapeHtml(item.day)}</strong>
+                  <span>${escapeHtml(item.time)}</span>
+                  <div>
+                    <div class="schedule-type">${escapeHtml(item.type)}</div>
+                    <div class="schedule-description">${escapeHtml(item.description)}</div>
+                  </div>
+                </div>
+              `,
+            )
+            .join("");
+
+        document.querySelector("#upcoming").innerHTML = data.upcoming
+          .map(
+            (event) => `
+              <div class="event-row ${event.kind === "missed" ? "missed" : ""}">
+                <div class="event-date">${dateFormatter.format(new Date(event.at))}</div>
+                <div>
+                  <div class="event-title">${escapeHtml(event.title)}</div>
+                  <div class="event-description">${escapeHtml(event.description)}</div>
+                </div>
+              </div>
+            `,
+          )
+          .join("");
+
+        document.querySelector("#phases").innerHTML = data.phases
+          .map(
+            (phase) => `
+              <div class="phase-row">
+                <div>
+                  <strong>${escapeHtml(phase.title)}</strong>
+                  <div class="phase-period">${escapeHtml(phase.period)}</div>
+                </div>
+                <div class="progress-track" aria-label="${escapeHtml(phase.title)}: ${phase.progress}%">
+                  <div class="progress-fill" style="width: ${phase.progress}%"></div>
+                </div>
+                <div class="progress-value">${phase.progress}%</div>
+              </div>
+            `,
+          )
+          .join("");
+
+        const renderTopics = (filter = "all") => {
+          const visibleTopics = data.topics.filter(
+            (topic) => filter === "all" || topic.status === filter,
+          );
+          document.querySelector("#topics").innerHTML = visibleTopics
+            .map(
+              (topic) => `
+                <article class="topic">
+                  <div class="topic-top">
+                    <div>
+                      <div class="week">Неделя ${topic.week} · ${escapeHtml(topic.period)}</div>
+                      <h3>${escapeHtml(topic.title)}</h3>
+                    </div>
+                    ${badge(topic.status)}
+                  </div>
+                  <div class="progress-track" aria-label="${escapeHtml(topic.title)}: ${topic.progress}%">
+                    <div class="progress-fill" style="width: ${topic.progress}%"></div>
+                  </div>
+                  <ul>
+                    ${topic.lessons.map((lesson) => `<li>${escapeHtml(lesson)}</li>`).join("")}
+                  </ul>
+                  <div class="deliverable"><strong>Результат:</strong> ${escapeHtml(topic.deliverable)}</div>
+                </article>
+              `,
+            )
+            .join("");
+        };
+        renderTopics();
+
+        document.querySelector("#topic-filters").addEventListener("click", (event) => {
+          const button = event.target.closest("[data-status]");
+          if (!button) return;
+          document
+            .querySelectorAll("#topic-filters .filter")
+            .forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          renderTopics(button.dataset.status);
+        });
+
+        document.querySelector("#assignments").innerHTML = data.assignments
+          .map((assignment) => {
+            const resolvedStatus = assignmentStatus(assignment);
+            return `
+              <article class="assignment">
+                <div class="assignment-top">
+                  <div>
+                    <div class="week">${escapeHtml(assignment.id)}</div>
+                    <h3>${escapeHtml(assignment.title)}</h3>
+                    <p class="muted">${escapeHtml(assignment.objective)}</p>
+                  </div>
+                  ${badge(resolvedStatus)}
+                </div>
+                <div class="progress-track" aria-label="${escapeHtml(assignment.id)}: ${assignment.progress}%">
+                  <div class="progress-fill" style="width: ${assignment.progress}%"></div>
+                </div>
+                <div class="assignment-grid">
+                  <div class="assignment-meta">
+                    <strong>Выдано</strong>
+                    <span>${dateFormatter.format(new Date(assignment.assignedAt))}</span>
+                  </div>
+                  <div class="assignment-meta">
+                    <strong>Дедлайн</strong>
+                    <span>${dateFormatter.format(new Date(assignment.dueAt))}</span>
+                  </div>
+                  <div class="assignment-meta">
+                    <strong>Проверка</strong>
+                    <span>${dateFormatter.format(new Date(assignment.reviewAt))}</span>
+                  </div>
+                </div>
+                <ul>
+                  ${assignment.deliverables
+                    .map((item) => `<li>${escapeHtml(item)}</li>`)
+                    .join("")}
+                </ul>
+                <div class="deliverable"><strong>Доказательство:</strong> ${escapeHtml(assignment.evidence)}</div>
+              </article>
+            `;
+          })
+          .join("");
+
+        document.querySelector("#milestones").innerHTML = data.milestones
+          .map(
+            (milestone) => `
+              <div class="milestone ${escapeHtml(milestone.status)}">
+                ${escapeHtml(milestone.title)}
+                <div class="muted">${escapeHtml(statusLabels[milestone.status])}</div>
+              </div>
+            `,
+          )
+          .join("");
+
+        document.querySelector("#course-name").textContent = data.course.name;
+        document.querySelector("#course-dates").textContent =
+          `${fullDateFormatter.format(new Date(`${data.course.start}T12:00:00`))} — ${fullDateFormatter.format(new Date(`${data.course.end}T12:00:00`))}`;
+        document.querySelector("#course-schedule").textContent =
+          data.course.schedule;
+        document.querySelector("#course-note").textContent =
+          data.course.scheduleNote;
+
+        const documentDialog = document.querySelector("#document-dialog");
+        const documentTitle = document.querySelector("#document-title");
+        const documentContent = document.querySelector("#document-content");
+
+        document.addEventListener("click", async (event) => {
+          const link = event.target.closest("[data-document]");
+          if (!link) return;
+
+          event.preventDefault();
+          documentTitle.textContent = link.dataset.document;
+          documentContent.textContent = "Загрузка…";
+          documentDialog.showModal();
+
+          try {
+            const response = await fetch(link.href);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            documentContent.textContent = await response.text();
+          } catch (error) {
+            documentContent.textContent =
+              `Не удалось открыть документ: ${error.message}`;
+          }
+        });
+
+        document.querySelector("#document-close").addEventListener("click", () => {
+          documentDialog.close();
+        });
+
+        documentDialog.addEventListener("click", (event) => {
+          if (event.target === documentDialog) documentDialog.close();
+        });
+      })();
+    </script>
+  </body>
+</html>
