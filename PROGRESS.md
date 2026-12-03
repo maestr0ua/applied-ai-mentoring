@@ -10,8 +10,11 @@
 - Planned course time: Monday/Wednesday 19:00, subject to provider changes.
 - Weekly study schedule: Tuesday/Thursday/Saturday at 19:00.
 - Reminder automation: not configured.
-- Current assignment: HW-001, due 5 December 2026 at 18:00.
-- Current checkpoint: two additional tests, due 26 November 2026 at 18:30.
+- Current assignment: none (HW-002 Passed 1 Dec 2026).
+- Lesson 2: 26 November 2026, completed (Thursday).
+- Missed session 28 Nov: makeup via Week 2 start 30 Nov.
+- Week 2: dataclass/domain model completed with HW-002.
+- HW-001 summary chunk: Passed on 27 November 2026.
 - Recovered lesson: the missed 24 November Python diagnostic was completed on
   25 November 2026.
 - Recovery lesson: 25 November 2026, completed.
@@ -19,7 +22,7 @@
 
 ## Milestones
 
-- [ ] Python diagnostic passed.
+- [x] Python diagnostic passed.
 - [ ] Python foundations passed.
 - [ ] FastAPI API completed.
 - [ ] PostgreSQL integration completed.
@@ -68,3 +71,38 @@
 - Verified test failure and recovery through both the terminal and PyCharm.
 - Rescheduled HW-001 from 28 November to 5 December after the guided diagnostic
   established a true beginner Python baseline.
+
+### 26 November 2026
+
+- Started Lesson 2 (Thursday implementation session).
+- Checkpoint Passed: empty-list and failed-only tests added; `make check`
+  green. Corrected understanding of `assert` (built-in statement; failure
+  raises `AssertionError`).
+- Guided JSON path Passed: read `materials/hw001_requests.json`, extract
+  `status_code` with `isinstance` narrowing, print `success_count 5`.
+- Covered: cwd vs interpreter, package imports, `json.loads` return shape,
+  Pyright narrowing at I/O boundary.
+- Next: expand toward full HW-001 summary (totals, averages, slowest endpoint).
+
+### 27 November 2026
+
+- Reviewed HW-001 `summary` chunk: Passed after fixes for count fields,
+  `round(..., 2)`, and failed = not successful.
+- Verified sample output: 8 / 5 / 3 / 225.12 / `/process/17`.
+
+### 28 November 2026
+
+- Scheduled Saturday review session was missed. Not silently dropped:
+  logged as missed. Intended content was HW-001 review/practice.
+
+### 30 November 2026
+
+- HW-001 Passed. Oral argv quiz waived.
+- Catch-up session: closed missed 28 Nov by starting Week 2 immediately.
+- Assigned HW-002: `RequestRecord` dataclass + parse + refactor summary.
+
+### 1 December 2026
+
+- HW-002 Passed: typed records, parse, summary, `asdict` JSON, make check,
+  sample CLI 8/5/3/225.12/`/process/17`.
+- Next session content: finish Week 2 (comprehensions) or start Week 3.
