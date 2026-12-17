@@ -10,10 +10,12 @@
 - Planned course time: Monday/Wednesday 19:00, subject to provider changes.
 - Weekly study schedule: Tuesday/Thursday/Saturday at 19:00.
 - Reminder automation: not configured.
-- Current assignment: none (HW-002 Passed 1 Dec 2026).
+- Current assignment: none (HW-003 Passed 4 Dec 2026).
+- Pace: accelerated from 3 Dec 2026 (student request: denser, less busywork).
 - Lesson 2: 26 November 2026, completed (Thursday).
 - Missed session 28 Nov: makeup via Week 2 start 30 Nov.
-- Week 2: dataclass/domain model completed with HW-002.
+- Week 2–3 compressed closed (comprehensions + resilient parse/CLI).
+- Next session: Tue 8 Dec 2026 — httpx typed client.
 - HW-001 summary chunk: Passed on 27 November 2026.
 - Recovered lesson: the missed 24 November Python diagnostic was completed on
   25 November 2026.
@@ -106,3 +108,26 @@
 - HW-002 Passed: typed records, parse, summary, `asdict` JSON, make check,
   sample CLI 8/5/3/225.12/`/process/17`.
 - Next session content: finish Week 2 (comprehensions) or start Week 3.
+
+### 3 December 2026
+
+- Thursday session (date in schedule was wrongly listed as Dec 4; today is Dec 3).
+- Lesson: comprehensions and iterators.
+- Guided exercise: first submit `Revise` (average via list); resubmit `Passed`
+  with generator expression. `make check` green; sample CLI OK.
+- Student flagged pace too slow / test busywork. Agreed accelerated track:
+  cancel micro comprehension HW; denser error-boundary HW; httpx next.
+- Assigned HW-003 (revised): resilient parse + CLI error contract; due
+  Saturday 5 Dec 2026, 19:00.
+
+### 4 December 2026
+
+- Lesson continued: exceptions, error boundary, resilient list parse.
+- Guided: after two Revises (raise-all-errors; TypeError leak), Passed —
+  `(records, errors)` + only `RequestParseError` from record parse.
+- HW-003 remains: wire CLI (`with`, stderr/exit codes for mixed vs fatal I/O),
+  due Sat 5 Dec 19:00.
+- HW-003 first submit: `Revise` — mixed exits without summary stdout; not-list
+  leaks TypeError traceback; still no `with open` in read path.
+- HW-003 Passed after fixes: `with open`, mixed summary+stderr exit 0,
+  not-list caught without traceback. Next: httpx on Tue 8 Dec.

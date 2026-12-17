@@ -5,8 +5,12 @@
 - Tuesday 19:00 — new concept and guided examples.
 - Thursday 19:00 — implementation session and questions.
 - Saturday 19:00 — review, correction, and next assignment.
-- Expected load: 7–10 hours per week including sessions and homework.
+- Expected load: 10–12 hours per week including sessions and homework
+  (accelerated pace agreed 3 December 2026).
 - Preparation window: 24 November 2026 — 14 March 2027.
+- Acceleration: compress remaining Python foundations (errors → httpx → async).
+  No micro-syntax homework; fewer but denser deliverables. FastAPI still after
+  Phase 1 exit criteria (typed CLI, HTTP client, async failure modes).
 
 ## Course-readiness definition
 
@@ -42,40 +46,35 @@ Deliverable: typed JSON-processing CLI with tests.
 
 Deliverable: refactored CLI with typed domain objects.
 
-### Week 3 · 8–12 December — Object model and errors
+### Week 3 · 3–5 December — Errors and resilient I/O (compressed)
 
-- Classes, protocols, composition.
 - Exceptions and error boundaries.
-- Files, context managers, logging basics.
+- Files / context managers.
+- Contract tests only (no per-helper test ritual).
 
-Deliverable: resilient processing pipeline with explicit error types.
+Deliverable: resilient parse + CLI error contract (HW-003).
 
-### Week 4 · 15–19 December — Testing
-
-- pytest, fixtures, parametrization.
-- Unit versus integration tests.
-- Mocks only at external boundaries.
-- Coverage as a signal, not a target.
-
-Deliverable: test suite for success and failure paths.
-
-### Week 5 · 22–26 December — HTTP and API clients
+### Week 4 · 8–12 December — HTTP client (was Week 5)
 
 - HTTP methods, status codes, headers, JSON.
 - `httpx`, timeouts, retries, and API errors.
 - Configuration and secret handling.
+- pytest: mock only at HTTP boundary; parametrize where it pays off.
 
 Deliverable: typed client for a public HTTP API.
 
-### Week 6 · 29 December–2 January — Async Python
+### Week 5 · 13–20 December — Async Python (was Week 6)
 
 - Coroutines, tasks, concurrency, cancellation.
 - Async HTTP and bounded concurrency.
-- Holiday-light workload.
 
 Deliverable: concurrent API client with deterministic tests.
 
-### Week 7 · 5–9 January — FastAPI foundations
+### Week 6 · buffer / catch-up · late December
+
+- Close Phase 1 gaps, harden client, light holiday load if needed.
+
+### Week 7 · early January — FastAPI foundations (may start late Dec if Phase 1 done)
 
 - Routes, request/response models, validation.
 - Dependency injection and exception handlers.

@@ -1,9 +1,9 @@
 import json
-from pathlib import Path
 
 
-def read_json(path: str) -> list[dict[str, object]]:
-    raw = Path(path).read_text(encoding="utf-8")
+def read_json(path: str) -> list[object]:
+    with open(path, encoding="utf-8") as f:
+        raw = f.read()
     data = json.loads(raw)
 
     if not isinstance(data, list):

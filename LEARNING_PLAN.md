@@ -9,7 +9,8 @@ Detailed weekly scheduling and deliverables live in `CURRICULUM.md`.
 
 ## Phase 1 — Python foundations
 
-Target: 24 November — 31 December 2026.
+Target: 24 November — mid/late December 2026 (accelerated from 3 Dec 2026;
+was 31 December). FastAPI still waits on Phase 1 exit criteria.
 
 - Syntax and standard collections.
 - Functions, modules, classes, dataclasses.
